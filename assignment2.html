@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CellStart - Chrono NAD+ | Cellular Renewal & Longevity</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@600;700&family=Poppins:wght@600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #10b981;
+      --dark: #0f172a;
+      --light: #f8fafc;
+      --header-color: #002f5c;
+      --body-text: #0057a6;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Source Sans Pro', sans-serif;
+      background: var(--light);
+      color: var(--body-text);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header & Navigation */
+    header {
+      background: white;
+      position: fixed;
+      width: 100%;
+      z-index: 1000;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+    }
+    
+    .logo {
+      font-family: 'Cabin', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--header-color);
+      text-decoration: none;
+    }
+    
+    .nav-links {
+      display: flex;
+      list-style: none;
+    }
+    
+    .nav-links li {
+      margin-left: 25px;
+    }
+    
+    .nav-links a {
+      font-family: 'Cabin', sans-serif;
+      text-decoration: none;
+      color: var(--header-color);
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    
+    .nav-cta {
+      background: var(--primary);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      transition: background 0.3s;
+    }
+    
+    .nav-cta:hover {
+      background: var(--primary-dark);
+    }
+    
+    /* Mini Cart Styles */
+    .cart-container {
+      position: relative;
+      margin-left: 20px;
+    }
+    
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+      color: var(--header-color);
+    }
+    
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    
+    .mini-cart {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 380px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+      padding: 25px;
+      z-index: 1001;
+      display: none;
+    }
+    
+    .mini-cart.active {
+      display: block;
+    }
+    
+    .cart-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 20px;
+      color: var(--header-color);
+      border-bottom: 2px solid #f0f0f0;
+      padding-bottom: 15px;
+    }
+    
+    .cart-items {
+      max-height: 300px;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+    
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    
+    .item-details {
+      flex: 1;
+    }
+    
+    .item-name {
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--header-color);
+    }
+    
+    .item-price {
+      color: var(--body-text);
+      font-size: 0.9rem;
+    }
+    
+    .item-quantity {
+      display: flex;
+      align-items: center;
+    }
+    
+    .quantity-btn {
+      background: #f0f0f0;
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .quantity-btn:hover {
+      background: #e0e0e0;
+    }
+    
+    .quantity {
+      margin: 0 12px;
+      font-weight: 600;
+      min-width: 20px;
+      text-align: center;
+    }
+    
+    .remove-item {
+      color: #ff6b6b;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-left: 15px;
+      font-size: 1.1rem;
+      transition: color 0.3s;
+    }
+    
+    .remove-item:hover {
+      color: #ff4757;
+    }
+    
+    .cart-summary {
+      border-top: 2px solid #f0f0f0;
+      padding-top: 20px;
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    
+    .summary-row.total {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      border-top: 1px solid #e0e0e0;
+      padding-top: 15px;
+      margin-top: 10px;
+      color: var(--header-color);
+    }
+    
+    .checkout-btn {
+      display: block;
+      width: 100%;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 8px;
+      font-weight: 600;
+      margin-top: 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+    }
+    
+    .checkout-btn:hover {
+      background: #0da271;
+      transform: translateY(-2px);
+    }
+    
+    .empty-cart-message {
+      text-align: center;
+      color: #666;
+      font-style: italic;
+      padding: 30px 0;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+      color: white;
+      padding: 150px 0 80px;
+    }
+    
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    
+    .hero-text h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    
+    .hero-text p {
+      font-size: 1.1rem;
+      margin-bottom: 25px;
+      opacity: 0.9;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s;
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .btn-primary {
+      background: var(--secondary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .hero-image {
+      text-align: center;
+    }
+    
+    .hero-image img {
+      max-width: 100%;
+      animation: float 5s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    /* Sections */
+    .section {
+      padding: 80px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+    
+    .section-title h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--header-color);
+      margin-bottom: 15px;
+    }
+    
+    /* Product Carousel Section */
+    .carousel-section {
+      background: white;
+    }
+    
+    .carousel-container {
+      position: relative;
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    
+    .carousel {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+    
+    .product-card {
+      min-width: 300px;
+      background: var(--light);
+      border-radius: 10px;
+      padding: 25px;
+      margin: 0 15px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .product-image {
+      width: 200px;
+      height: 200px;
+      margin: 0 auto 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f0f9ff;
+    }
+    
+    .product-image img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    .product-name {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--header-color);
+    }
+    
+    .product-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 20px;
+    }
+    
+    .add-to-cart {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-family: 'Poppins', sans-serif;
+      width: 100%;
+    }
+    
+    .add-to-cart:hover {
+      background: var(--primary-dark);
+    }
+    
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      margin-top: 30px;
+      gap: 15px;
+    }
+    
+    .carousel-btn {
+      background: var(--light);
+      border: none;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .carousel-btn:hover {
+      background: #e2e8f0;
+    }
+    
+    /* Features Section */
+    .features {
+      background: white;
+    }
+    
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    
+    .feature-card {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+    
+    .feature-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      color: white;
+      font-size: 25px;
+    }
+    
+    .feature-card h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: var(--header-color);
+    }
+    
+    /* Science Section */
+    .science {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+    }
+    
+    .science-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    
+    .science-text h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      color: var(--header-color);
+    }
+    
+    .science-list {
+      list-style: none;
+      margin: 20px 0;
+    }
+    
+    .science-list li {
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+    }
+    
+    .science-list li i {
+      color: var(--secondary);
+      margin-right: 10px;
+    }
+    
+    .science-image {
+      text-align: center;
+    }
+    
+    /* Advantage Section */
+    .advantage {
+      background: white;
+      text-align: center;
+      padding: 60px 0;
+    }
+    
+    .advantage h3 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.5rem;
+      color: var(--secondary);
+      margin-bottom: 15px;
+    }
+    
+    .advantage p {
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+    
+    /* Additional Content */
+    .additional-content {
+      padding: 60px 0;
+    }
+    
+    .additional-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    
+    /* Testimonials */
+    .testimonials {
+      background: white;
+    }
+    
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    
+    .testimonial-card {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 25px;
+    }
+    
+    .testimonial-text {
+      font-style: italic;
+      margin-bottom: 15px;
+    }
+    
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+    }
+    
+    .author-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-right: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+    
+    .author-info h4 {
+      margin-bottom: 5px;
+      color: var(--header-color);
+      font-family: 'Poppins', sans-serif;
+    }
+    
+    .author-info p {
+      font-size: 0.9rem;
+    }
+    
+    /* CTA Section */
+    .cta {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      text-align: center;
+      padding: 80px 0;
+    }
+    
+    .cta h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+    }
+    
+    .cta p {
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto 25px;
+    }
+    
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+    }
+    
+    .btn-white {
+      background: white;
+      color: var(--primary);
+    }
+    
+    .btn-outline-white {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--dark);
+      color: white;
+      padding: 50px 0 20px;
+    }
+    
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    
+    .footer-column h3 {
+      font-family: 'Cabin', sans-serif;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+    }
+    
+    .footer-links {
+      list-style: none;
+    }
+    
+    .footer-links li {
+      margin-bottom: 8px;
+    }
+    
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.7);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    
+    .footer-links a:hover {
+      color: white;
+    }
+    
+    .footer-bottom {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+    
+    /* Responsive Design */
+    @media (max-width: 768px) {
+      .hero-content, .science-content, .additional-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      
+      .hero-text h1 {
+        font-size: 2.2rem;
+      }
+      
+      .hero-buttons, .cta-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .btn {
+        width: 100%;
+        max-width: 250px;
+      }
+      
+      .nav-links {
+        display: none;
+      }
+      
+      .advantage h3 {
+        font-size: 2rem;
+      }
+      
+      .mini-cart {
+        width: 320px;
+        right: -20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header id="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="#" class="logo"><img src="images/Logo 1.png" alt="Logo" style="width: 200px;height: 60px;"></a>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Benefits</a></li>
+          <li><a href="#science">Science</a></li>
+          <li><a href="#carousel">Products</a></li>
+          <li><a href="#advantage">Advantages</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#cta" class="nav-cta">Order Now</a></li>
+        </ul>
+        
+        <!-- Mini Cart -->
+        <div class="cart-container">
+          <div class="cart-icon" id="cart-icon">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="cart-count" id="cart-count">0</span>
+          </div>
+          <div class="mini-cart" id="mini-cart">
+            <h3 class="cart-title">Your Cart</h3>
+            <div class="cart-items" id="cart-items">
+              <p class="empty-cart-message">Your cart is empty</p>
+            </div>
+            <div class="cart-summary" id="cart-summary">
+              <div class="summary-row">
+                <span>Subtotal:</span>
+                <span id="cart-subtotal">$0.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Shipping:</span>
+                <span id="shipping-fee">$8.00</span>
+              </div>
+              <div class="summary-row">
+                <span>Tax:</span>
+                <span id="tax-amount">$0.00</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total:</span>
+                <span id="cart-total">$0.00</span>
+              </div>
+            </div>
+            <button class="checkout-btn">Proceed to Checkout</button>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Revolutionize Your Cellular Health with Chrono NAD+</h1>
+          <p>Experience the next generation of cellular renewal. Our scientifically-formulated NAD+ booster helps restore energy, repair DNA, and promote longevity from within.</p>
+          <div class="hero-buttons">
+            <a href="#carousel" class="btn btn-primary">Shop Now</a>
+            <a href="#science" class="btn btn-secondary">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-image">
+            <img src="images/Product.png" alt="Product Image" style="width:100%;height:500px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product Carousel Section -->
+  <section class="carousel-section section" id="carousel">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Products</h2>
+        <p>Discover our premium health supplements designed for optimal cellular function</p>
+      </div>
+      
+      <div class="carousel-container">
+        <div class="carousel" id="product-carousel">
+          <!-- Product 1 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/ChronoNAD+.png" alt="Product Image" style="width:100%;height:500px;">
+            </div>
+            <h3 class="product-name">ChronoNAD+</h3>
+            <div class="product-price">$34.99</div>
+            <p>Advanced cellular renewal formula with NAD+ booster for enhanced energy and DNA repair.</p>
+            <button class="add-to-cart" data-id="1" data-name="ChronoNAD+" data-price="34.99" data-image="https://via.placeholder.com/300x300/2563eb/ffffff?text=ChronoNAD+">
+              Add to Cart
+            </button>
+          </div>
+          
+          <!-- Product 2 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/Genomics Testing Kit.jpg" alt="Product Image" style="width:100%;height:500px;">
+            </div>
+            <h3 class="product-name">Genomics Testing Kit</h3>
+            <div class="product-price">$199.99</div>
+            <p>Comprehensive DNA analysis to understand your unique genetic makeup and health predispositions.</p>
+            <button class="add-to-cart" data-id="2" data-name="Genomics Testing Kit" data-price="199.99" data-image="https://via.placeholder.com/300x300/10b981/ffffff?text=Genomics+Testing+Kit">
+              Add to Cart
+            </button>
+          </div>
+          
+          <!-- Product 3 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/ChronoNAD+.png" alt="Product Image" style="width:100%;height:500px;">
+            </div>
+            <h3 class="product-name">NAD+ Booster</h3>
+            <div class="product-price">$45.00</div>
+            <p>Premium NAD+ supplement designed to support cellular energy production and vitality.</p>
+            <button class="add-to-cart" data-id="3" data-name="NAD+ Booster" data-price="45.00" data-image="https://via.placeholder.com/300x300/8b5cf6/ffffff?text=NAD+Booster">
+              Add to Cart
+            </button>
+          </div>
+          
+          <!-- Product 4 -->
+          <div class="product-card">
+            <div class="product-image">
+              <img src="images/Genomics Testing Kit.jpg" alt="Product Image" style="width:100%;height:500px;">
+            </div>
+            <h3 class="product-name">Resveratrol Complex</h3>
+            <div class="product-price">$67.00</div>
+            <p>Powerful antioxidant formula with resveratrol to support cellular health and longevity.</p>
+            <button class="add-to-cart" data-id="4" data-name="Resveratrol Complex" data-price="67.00" data-image="https://via.placeholder.com/300x300/f59e0b/ffffff?text=Resveratrol+Complex">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+        
+        <div class="carousel-controls">
+          <button class="carousel-btn" id="prev-btn">
+            <i class="fas fa-chevron-left"></i>
+          </button>
+          <button class="carousel-btn" id="next-btn">
+            <i class="fas fa-chevron-right"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features section" id="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Is NAD+ Your Cellular Fuel?</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Energy Production</h3>
+          <p>NAD+ is a key driver of metabolism, helping your body turn food into usable energy for every cell.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-dna"></i>
+          </div>
+          <h3>DNA Repair</h3>
+          <p>It helps power your body's natural processes to fix damaged DNA and keep your cells healthy.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Cellular Defense</h3>
+          <p>NAD+ activates important "longevity genes" that help your body fight off stress and maintain overall cellular wellness.</p>
+        </div>
+      </div>
+      <p style="text-align:center; margin-top: 30px;">
+        Source: Covarrubias et al., Nature Reviews Molecular Cell Biology, 2021.
+      </p>
+    </div>
+  </section>
+
+  <!-- Science Section -->
+  <section class="science section" id="science">
+    <div class="container">
+      <div class="science-content">
+        <div class="science-text">
+          <h2>The Science Behind NAD+</h2>
+          <p>NAD+ (Nicotinamide Adenine Dinucleotide) is a critical coenzyme found in every cell of your body. It plays a key role in energy metabolism, DNA repair, and cellular communication.</p>
+          <p>As we age, NAD+ levels decline significantly, leading to reduced cellular function and the visible signs of aging.</p>
+          <ul class="science-list">
+            <li><i class="fas fa-check-circle"></i> Supports mitochondrial function</li>
+            <li><i class="fas fa-check-circle"></i> Activates sirtuins for cellular health</li>
+            <li><i class="fas fa-check-circle"></i> Enhances DNA repair mechanisms</li>
+            <li><i class="fas fa-check-circle"></i> Boosts cellular energy production</li>
+          </ul>
+          <a href="#cta" class="btn btn-primary">Try It Now</a>
+        </div>
+        <div class="science-image">
+            <img src="images/Science Infographic.png" alt="Science Infographic" style="width:700px;height:500px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1.7x Advantage Section -->
+  <section class="advantage" id="advantage">
+    <div class="container">
+      <h3>1.7x Higher NAD+ Levels</h3>
+      <p>Research shows that combining NAD+ with Resveratrol can boost NAD+ levels in our body up to 1.7x higher than using NAD+ alone.</p>
+    </div>
+  </section>
+
+  <!-- Additional Content Section -->
+  <section class="additional-content section" id="additional-content">
+    <div class="container">
+      <div class="additional-grid">
+        <div class="additional-left">
+            <img src="images/Infographic 1.gif" alt="Infographic" style="width:560px;height:500px;">
+        </div>
+        <div class="additional-right">
+           <img src="images/Infographic 2.gif" alt="Infographic" style="width:560px;height:500px;">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>What Our Customers Say</h2>
+        <p>Real people experiencing real results with CellStart Chrono NAD+.</p>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "I've been using CellStart for 3 months and my energy levels have never been better. I feel like I've turned back the clock 10 years!"
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">JS</div>
+            <div class="author-info">
+              <h4>John Smith</h4>
+              <p>Verified Customer</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "As a biohacker, I've tried many supplements. CellStart is the only one that's made a noticeable difference in my recovery and mental clarity."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">MJ</div>
+            <div class="author-info">
+              <h4>Maria Johnson</h4>
+              <p>Health Enthusiast</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "I was skeptical at first, but after 2 months I can honestly say I sleep better, have more energy, and just feel healthier overall."
+          </div>
+          <div class="testimonial-author">
+            <div class="author-avatar">RD</div>
+            <div class="author-info">
+              <h4>Robert Davis</h4>
+              <p>Verified Customer</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta" id="cta">
+    <div class="container">
+      <h2>Ready to Transform Your Cellular Health?</h2>
+      <p>Join thousands of satisfied customers who have experienced the CellStart difference. Order now and take the first step toward optimal cellular function.</p>
+      <div class="cta-buttons">
+        <a href="#carousel" class="btn btn-white">Shop Products</a>
+        <a href="#science" class="btn btn-outline-white">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+            <img src="images/Logo 2.png" alt="Logo2" style="width:180px;height:50px;">
+          <p style="padding-top: 5px;">Advanced cellular health supplements designed to help you age gracefully and maintain vitality.</p>
+        </div>
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#features">Benefits</a></li>
+            <li><a href="#science">Science</a></li>
+            <li><a href="#carousel">Products</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Support</h3>
+          <ul class="footer-links">
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Shipping</a></li>
+            <li><a href="#">Returns</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h3>Contact</h3>
+          <ul class="footer-links">
+            <li><a href="mailto:info@cellstart.com">info@cellstart.com</a></li>
+            <li><a href="tel:1-800-123-4567">1-800-123-4567</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2023 CellStart. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Cart functionality
+    let cart = [];
+    const cartIcon = document.getElementById('cart-icon');
+    const miniCart = document.getElementById('mini-cart');
+    const cartCount = document.getElementById('cart-count');
+    const cartItems = document.getElementById('cart-items');
+    const cartSubtotal = document.getElementById('cart-subtotal');
+    const cartTotal = document.getElementById('cart-total');
+    const taxAmount = document.getElementById('tax-amount');
+    const SHIPPING_FEE = 8.00;
+    const TAX_RATE = 0.08; // 8% tax
+    
+    // Toggle mini-cart visibility
+    cartIcon.addEventListener('click', (e) => {
+      e.stopPropagation();
+      miniCart.classList.toggle('active');
+    });
+    
+    // Close cart when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!miniCart.contains(e.target) && !cartIcon.contains(e.target)) {
+        miniCart.classList.remove('active');
+      }
+    });
+    
+    // Add to cart functionality
+    document.querySelectorAll('.add-to-cart').forEach(button => {
+      button.addEventListener('click', (e) => {
+        const product = {
+          id: e.target.dataset.id,
+          name: e.target.dataset.name,
+          price: parseFloat(e.target.dataset.price),
+          image: e.target.dataset.image,
+          quantity: 1
+        };
+        
+        addToCart(product);
+        
+        // Show confirmation
+        const originalText = e.target.textContent;
+        e.target.textContent = 'Added!';
+        e.target.style.background = '#10b981';
+        
+        setTimeout(() => {
+          e.target.textContent = originalText;
+          e.target.style.background = '';
+        }, 1500);
+      });
+    });
+    
+    function addToCart(product) {
+      const existingItem = cart.find(item => item.id === product.id);
+      
+      if (existingItem) {
+        existingItem.quantity += 1;
+      } else {
+        cart.push(product);
+      }
+      
+      updateCart();
+    }
+    
+    function updateCart() {
+      // Update cart count
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      cartCount.textContent = totalItems;
+      
+      // Update cart items display
+      if (cart.length === 0) {
+        cartItems.innerHTML = '<p class="empty-cart-message">Your cart is empty</p>';
+      } else {
+        cartItems.innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <div class="item-details">
+              <div class="item-name">${item.name}</div>
+              <div class="item-price">$${item.price.toFixed(2)}</div>
+            </div>
+            <div class="item-quantity">
+              <button class="quantity-btn decrease" data-id="${item.id}">-</button>
+              <span class="quantity">${item.quantity}</span>
+              <button class="quantity-btn increase" data-id="${item.id}">+</button>
+              <button class="remove-item" data-id="${item.id}">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+        
+        // Add event listeners to quantity buttons
+        document.querySelectorAll('.decrease').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = e.target.dataset.id;
+            updateQuantity(id, -1);
+          });
+        });
+        
+        document.querySelectorAll('.increase').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = e.target.dataset.id;
+            updateQuantity(id, 1);
+          });
+        });
+        
+        document.querySelectorAll('.remove-item').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const id = e.target.closest('.remove-item').dataset.id;
+            removeFromCart(id);
+          });
+        });
+      }
+      
+      // Calculate totals
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const tax = subtotal * TAX_RATE;
+      const total = subtotal + SHIPPING_FEE + tax;
+      
+      // Update display
+      cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+      taxAmount.textContent = `$${tax.toFixed(2)}`;
+      cartTotal.textContent = `$${total.toFixed(2)}`;
+    }
+    
+    function updateQuantity(id, change) {
+      const item = cart.find(item => item.id === id);
+      if (item) {
+        item.quantity += change;
+        
+        if (item.quantity <= 0) {
+          removeFromCart(id);
+        } else {
+          updateCart();
+        }
+      }
+    }
+    
+    function removeFromCart(id) {
+      cart = cart.filter(item => item.id !== id);
+      updateCart();
+    }
+    
+    // Carousel functionality
+    const carousel = document.getElementById('product-carousel');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    
+    let currentIndex = 0;
+    const totalProducts = 4;
+    const productsPerView = window.innerWidth < 768 ? 1 : 2;
+    
+    nextBtn.addEventListener('click', () => {
+      if (currentIndex < totalProducts - productsPerView) {
+        currentIndex++;
+        updateCarousel();
+      }
+    });
+    
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateCarousel();
+      }
+    });
+    
+    function updateCarousel() {
+      const translateX = -currentIndex * 330; // 300px card + 30px margin
+      carousel.style.transform = `translateX(${translateX}px)`;
+    }
+    
+    // Handle window resize
+    window.addEventListener('resize', () => {
+      const newProductsPerView = window.innerWidth < 768 ? 1 : 2;
+      if (newProductsPerView !== productsPerView) {
+        currentIndex = 0;
+        updateCarousel();
+      }
+    });
+    
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if (window.scrollY > 50) {
+        header.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
+        header.style.padding = '5px 0';
+      } else {
+        header.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.1)';
+        header.style.padding = '15px 0';
+      }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          window.scrollTo({
+            top: targetElement.offsetTop - 80,
+            behavior: 'smooth'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
